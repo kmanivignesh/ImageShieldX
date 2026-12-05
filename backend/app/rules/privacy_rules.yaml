@@ -1,0 +1,48 @@
+version: "1.0.0"
+description: "Privacy sensitivity classification policy and protection criteria"
+
+levels:
+  LOW:
+    name: "Low Sensitivity"
+    description: "Public background, card outlines, boilerplate institutional text (e.g., 'Government of India', state emblems)"
+    action_default: "PRESERVE"
+    color: "#526B55"
+
+  MEDIUM:
+    name: "Medium Sensitivity"
+    description: "Dates, general addresses, administrative labels"
+    action_default: "OPTIONAL_ENCRYPT"
+    color: "#477C78"
+
+  HIGH:
+    name: "High Sensitivity"
+    description: "Full personal names, barcodes, issuing authority seals, detailed residential addresses"
+    action_default: "ENCRYPT"
+    color: "#D97D68"
+
+  CRITICAL:
+    name: "Critical Sensitivity"
+    description: "Government identification numbers, biometric portrait faces, handwritten signatures, secure QR codes"
+    action_default: "MANDATORY_ENCRYPT"
+    color: "#C2410C"
+
+policies:
+  all:
+    name: "Protect All Areas"
+    description: "Mandatory AES-256-GCM encryption on every detected region inside the document."
+    encrypt_levels: ["LOW", "MEDIUM", "HIGH", "CRITICAL"]
+
+  strict:
+    name: "Strict Privacy Policy (Zero Exposure)"
+    description: "Mandatory AES-256-GCM encryption on all CRITICAL, HIGH, and MEDIUM regions. Only card perimeter and non-personal boilerplate remain plaintext."
+    encrypt_levels: ["MEDIUM", "HIGH", "CRITICAL"]
+
+  standard:
+    name: "Standard Adaptive Policy (Recommended)"
+    description: "Mandatory AES-256-GCM encryption on all CRITICAL and HIGH regions (Faces, ID numbers, Signatures, QR codes, Names). Preserves non-sensitive layout."
+    encrypt_levels: ["HIGH", "CRITICAL"]
+
+  minimal:
+    name: "Core Identifiers Only"
+    description: "Encrypts strictly CRITICAL biometric and government ID numbers."
+    encrypt_levels: ["CRITICAL"]

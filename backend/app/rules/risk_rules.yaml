@@ -1,0 +1,57 @@
+version: "1.0.0"
+description: "Explainable privacy-risk scoring parameters (0-100 scale)"
+
+weights:
+  # Unprotected sensitive data weights
+  unprotected_critical_roi: 25.0
+  unprotected_high_roi: 15.0
+  unprotected_medium_roi: 8.0
+
+  # Detected sensitivity presence weights (baseline exposure potential)
+  id_number_detected: 18.0
+  face_detected: 15.0
+  signature_detected: 12.0
+  qr_detected: 12.0
+  name_detected: 8.0
+
+  # OCR and quality penalties
+  ocr_uncertainty_penalty: 10.0
+  image_blur_penalty: 8.0
+  image_glare_penalty: 8.0
+  missing_expected_roi_penalty: 12.0
+
+  # Cryptographic integrity penalties
+  signature_verification_failed: 50.0
+  tampered_blocks_detected: 40.0
+  payload_alteration_detected: 50.0
+
+bands:
+  - min: 0
+    max: 19
+    name: "LOW"
+    description: "Adequately protected or minimal sensitive data exposed"
+    color: "#526B55"
+
+  - min: 20
+    max: 39
+    name: "GUARDED"
+    description: "Moderate privacy exposure; minor quality or OCR uncertainty"
+    color: "#477C78"
+
+  - min: 40
+    max: 59
+    name: "MEDIUM"
+    description: "Significant sensitive data identified; some fields require privacy protection review"
+    color: "#F2D6A1"
+
+  - min: 60
+    max: 79
+    name: "HIGH"
+    description: "Sensitive biometrics or identification numbers exposed without protection"
+    color: "#D97D68"
+
+  - min: 80
+    max: 100
+    name: "CRITICAL"
+    description: "Severe privacy violation risk, unencrypted biometric identifiers, or cryptographic integrity failure"
+    color: "#991B1B"

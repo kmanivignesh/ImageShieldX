@@ -1,0 +1,58 @@
+version: "1.0.0"
+description: "Deterministic automated response actions mapped to risk bands and validation findings"
+
+policies:
+  LOW:
+    actions:
+      - id: "GENERATE_SECURITY_MANIFEST"
+        name: "Generate Security Manifest"
+        description: "Calculate SHA-256 digests and create package metadata"
+        automated: true
+      - id: "RECORD_AUDIT_LOG"
+        name: "Record Audit Trail"
+        description: "Log processing event to immutable database audit log"
+        automated: true
+
+  GUARDED:
+    actions:
+      - id: "FLAG_OCR_UNCERTAINTY"
+        name: "Flag OCR Uncertainty"
+        description: "Note potential reading ambiguities in security audit report"
+        automated: true
+      - id: "APPLY_ADAPTIVE_PROTECTION"
+        name: "Apply Adaptive Protection"
+        description: "Ensure all CRITICAL regions are AES-256-GCM encrypted"
+        automated: true
+
+  MEDIUM:
+    actions:
+      - id: "FLAG_MISSING_EXPECTED_ROIS"
+        name: "Flag Missing Structural Regions"
+        description: "Prompt operator that expected document zones (e.g., photo or ID zone) had low detection confidence"
+        automated: true
+      - id: "REQUEST_MANUAL_REVIEW"
+        name: "Request Privacy Review"
+        description: "Suggest operator inspect blurred or partially occluded sensitive boundaries"
+        automated: false
+
+  HIGH:
+    actions:
+      - id: "REQUIRE_SUPERVISOR_APPROVAL"
+        name: "Require Authorization Review"
+        description: "Block sensitive data unmasking or raw export until manual review is recorded"
+        automated: false
+      - id: "ENFORCE_STRICT_MASKING"
+        name: "Enforce Strict Preview Masking"
+        description: "Ensure no high-risk biometric or identity candidate is visible in plain preview"
+        automated: true
+
+  CRITICAL:
+    actions:
+      - id: "BLOCK_NORMAL_DECRYPTION"
+        name: "Block Reconstructive Decryption"
+        description: "Prevent release of original pixel data due to cryptographic integrity or signature mismatch"
+        automated: true
+      - id: "EMIT_TAMPER_SECURITY_ALERT"
+        name: "Security Alert Event"
+        description: "Record tamper alert with coordinates, affected block indices, and SHA-256 mismatches"
+        automated: true

@@ -1,0 +1,74 @@
+version: "1.0.0"
+description: "Rules for identifying sensitive regions of interest (ROIs), geometric anchors, and structural layout"
+
+supported_region_types:
+  - id: "FACE_PORTRAIT"
+    label: "Face or Biometric Portrait"
+    detection_methods: ["haar_cascade", "deep_feature", "layout_prior"]
+    default_privacy: "CRITICAL"
+    padding_pct: 0.08
+
+  - id: "ID_NUMBER"
+    label: "Identification Number Field"
+    detection_methods: ["ocr_pattern_match", "layout_prior"]
+    default_privacy: "CRITICAL"
+    padding_pct: 0.05
+
+  - id: "NAME_FIELD"
+    label: "Full Name Candidate"
+    detection_methods: ["ocr_field", "layout_prior"]
+    default_privacy: "HIGH"
+    padding_pct: 0.04
+
+  - id: "DATE_FIELD"
+    label: "Date of Birth / Issue / Expiry"
+    detection_methods: ["ocr_field", "regex_match"]
+    default_privacy: "HIGH"
+    padding_pct: 0.03
+
+  - id: "SIGNATURE"
+    label: "Handwritten Signature"
+    detection_methods: ["connected_component", "contour_density", "layout_prior"]
+    default_privacy: "CRITICAL"
+    padding_pct: 0.10
+
+  - id: "QR_CODE"
+    label: "Digital QR Code (Sensitive Biometric Data)"
+    detection_methods: ["opencv_qr_detector", "morphology"]
+    default_privacy: "CRITICAL"
+    padding_pct: 0.05
+
+  - id: "BARCODE"
+    label: "Machine-Readable Barcode"
+    detection_methods: ["opencv_barcode_detector", "gradient_morphology"]
+    default_privacy: "HIGH"
+    padding_pct: 0.04
+
+  - id: "DOCUMENT_TEXT_BLOCK"
+    label: "General Identity Document Text"
+    detection_methods: ["ocr_paragraph_cluster"]
+    default_privacy: "LOW"
+    padding_pct: 0.02
+
+  - id: "DOCUMENT_BOUNDARY"
+    label: "Detected Card Boundary"
+    detection_methods: ["yolo_detector"]
+    default_privacy: "LOW"
+    padding_pct: 0.0
+
+document_layout_expectations:
+  aadhar:
+    expected_regions: ["FACE_PORTRAIT", "ID_NUMBER", "NAME_FIELD", "QR_CODE"]
+    min_expected_count: 2
+  pan:
+    expected_regions: ["FACE_PORTRAIT", "ID_NUMBER", "NAME_FIELD", "SIGNATURE"]
+    min_expected_count: 2
+  voter:
+    expected_regions: ["FACE_PORTRAIT", "ID_NUMBER", "NAME_FIELD"]
+    min_expected_count: 2
+  driver-license:
+    expected_regions: ["FACE_PORTRAIT", "ID_NUMBER", "NAME_FIELD", "DATE_FIELD"]
+    min_expected_count: 2
+  passport:
+    expected_regions: ["FACE_PORTRAIT", "ID_NUMBER", "NAME_FIELD", "DATE_FIELD"]
+    min_expected_count: 2
